@@ -3,6 +3,7 @@ import type { Credenciais, Usuario } from '../types/crm'
 
 export interface Session {
   user: Usuario | null
+  signedOut: boolean
   isPending: boolean
   error: unknown
   refresh: () => void

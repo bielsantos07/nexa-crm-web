@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from '@tanstack/react-query'
 import { MotionConfig } from 'motion/react'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Toaster } from 'react-hot-toast'
 import { BrowserRouter } from 'react-router-dom'
@@ -20,6 +20,7 @@ const client = new QueryClient({
 
 function SessionProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient()
+  const [signedOut, setSignedOut] = useState(false)
   const session = useQuery({
     queryKey: sessionKey,
     queryFn: async ({ signal }) => {
@@ -53,6 +54,7 @@ function SessionProvider({ children }: { children: ReactNode }) {
     const user = await write<Usuario>('post', '/auth/login', credentials)
     clearCsrf()
     void prepareCsrf().catch(() => { /* The next mutation will request a new token. */ })
+    setSignedOut(false)
     queryClient.setQueryData(sessionKey, user)
     return user
   }
@@ -60,12 +62,14 @@ function SessionProvider({ children }: { children: ReactNode }) {
   async function signOut() {
     await write('post', '/auth/logout')
     await queryClient.cancelQueries({ queryKey: sessionKey })
+    setSignedOut(true)
     queryClient.setQueryData(sessionKey, null)
   }
 
   return (
     <SessionContext.Provider value={{
       user: session.data ?? null,
+      signedOut,
       isPending: session.isPending && session.isFetching,
       error: session.error,
       refresh: () => { void session.refetch() },

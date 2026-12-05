@@ -17,11 +17,11 @@ function SessionLoading() {
 }
 
 function PrivateRoute() {
-  const { user, isPending, error, refresh } = useSession()
+  const { user, signedOut, isPending, error, refresh } = useSession()
   const location = useLocation()
   if (isPending) return <SessionLoading />
   if (!user && error) return <div className="session-error"><ErrorState error={error} retry={refresh} /><Link to="/login">Ir para o login</Link></div>
-  return user ? <Outlet /> : <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />
+  return user ? <Outlet /> : <Navigate to="/login" replace state={signedOut ? undefined : { from: location.pathname + location.search }} />
 }
 
 function AdminRoute() {

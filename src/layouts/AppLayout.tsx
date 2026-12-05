@@ -1,7 +1,7 @@
 import { BriefcaseBusiness, Columns3, LayoutDashboard, LogOut, Menu, ShieldCheck, UsersRound } from 'lucide-react'
 import { Suspense, useState } from 'react'
 import toast from 'react-hot-toast'
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Brand } from '../components/Brand'
 import { Dialog } from '../components/Dialog'
 import { Avatar, IconButton, TableSkeleton } from '../components/ui'
@@ -32,7 +32,6 @@ function Navigation({ admin, onNavigate }: { admin: boolean; onNavigate?: () => 
 export function AppLayout() {
   const { user, signOut } = useSession()
   const { pathname } = useLocation()
-  const navigate = useNavigate()
   const [menu, setMenu] = useState(false)
   const [leaving, setLeaving] = useState(false)
   if (!user) return null
@@ -42,10 +41,7 @@ export function AppLayout() {
 
   async function logout() {
     setLeaving(true)
-    try {
-      await signOut()
-      navigate('/login', { replace: true })
-    }
+    try { await signOut() }
     catch (error) { toast.error(errorMessage(error)) }
     finally { setLeaving(false) }
   }
