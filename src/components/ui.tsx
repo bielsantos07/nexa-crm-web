@@ -79,4 +79,3 @@ export function FormError({ error }: { error: unknown }) {
 export function TableFooter({ count, singular, plural }: { count: number; singular: string; plural: string }) {
   return <div className="table-footer">{count} {count === 1 ? singular : plural}</div>
 }
-
