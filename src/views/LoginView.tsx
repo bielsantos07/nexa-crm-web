@@ -1,10 +1,11 @@
+import { submitForm, textValue } from '../lib/forms'
 import { useMutation } from '@tanstack/react-query'
 import { ArrowRight, BriefcaseBusiness, Eye, EyeOff, LayoutGrid, LockKeyhole, Mail, UsersRound, Workflow } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useState } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { Brand } from '../components/Brand'
-import { Button, Field, FormError, IconButton, submitForm, textValue } from '../components/ui'
+import { Button, Field, FormError, IconButton } from '../components/ui'
 import { useSession } from '../providers/session-context'
 
 function LoginArtwork() {
@@ -24,7 +25,7 @@ export function LoginView() {
   const { user, isPending, error, signIn } = useSession()
   const { state } = useLocation()
   const [visible, setVisible] = useState(false)
-  const login = useMutation({ mutationFn: signIn })
+  const login = useMutation({ mutationFn: signIn, gcTime: 0 })
   const from = typeof state?.from === 'string' && state.from.startsWith('/') && !state.from.startsWith('//') ? state.from : '/'
   if (user) return <Navigate to={from} replace />
 
@@ -48,10 +49,10 @@ export function LoginView() {
           </div>
           <form className="login-form" onSubmit={submitForm((data) => login.mutate({ email: textValue(data, 'email').trim(), senha: textValue(data, 'senha') }))}>
             <Field label="E-mail" name="email" error={login.error}>
-              <div className="input-with-icon"><Mail size={17} /><input name="email" type="email" autoComplete="username" placeholder="nome@empresa.com" required /></div>
+              <div className="input-with-icon"><Mail size={17} /><input name="email" id="email" type="email" autoComplete="username" placeholder="nome@empresa.com" required /></div>
             </Field>
             <Field label="Senha" name="senha" error={login.error}>
-              <div className="input-with-icon"><LockKeyhole size={17} /><input name="senha" type={visible ? 'text' : 'password'} autoComplete="current-password" placeholder="Digite sua senha" required />
+              <div className="input-with-icon"><LockKeyhole size={17} /><input name="senha" id="senha" type={visible ? 'text' : 'password'} autoComplete="current-password" placeholder="Digite sua senha" required />
                 <IconButton label={visible ? 'Ocultar senha' : 'Mostrar senha'} onClick={() => setVisible(!visible)}><span>{visible ? <EyeOff size={18} /> : <Eye size={18} />}</span></IconButton>
               </div>
             </Field>

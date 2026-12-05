@@ -1,0 +1,27 @@
+.kanban-scroll { min-width: 0; overflow-x: auto; padding: 1px 1px 15px; scrollbar-color: #b7c6df #eaf0f8; }
+.kanban-board { display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: 11px; min-width: 1116px; }
+.kanban-column { min-width: 0; min-height: min(600px, 65dvh); padding: 8px; border: 1px solid #e1e8f3; border-radius: 11px; background: #edf2f9; transition: background .15s, border-color .15s; }
+.kanban-column.drop-target { border-color: #7c9cf4; background: #e5edff; }
+.kanban-heading { display: flex; align-items: center; gap: 7px; min-height: 34px; margin: 0 0 6px; padding: 0 4px; }
+.kanban-heading i { width: 8px; height: 8px; border-radius: 3px; }
+.kanban-heading h2 { flex: 1; color: var(--ink); font-size: 13px; font-weight: 730; }
+.kanban-heading span { min-width: 23px; padding: 2px 5px; border: 1px solid #e1e8f3; border-radius: 7px; background: #fff; color: var(--muted); font-size: 11px; font-weight: 700; text-align: center; }
+.kanban-empty { padding: 15px 6px; border: 1px dashed #cdd9eb; border-radius: 8px; color: var(--muted); font-size: 11.5px; text-align: center; }
+.kanban-card { display: grid; gap: 8px; margin-bottom: 8px; padding: 8px; border: 1px solid #dde6f1; border-radius: 9px; background: #fff; box-shadow: var(--shadow); }
+.kanban-card[draggable=true] { cursor: grab; }
+.kanban-card.is-dragging { opacity: .5; }
+.kanban-card-title { display: flex; align-items: flex-start; gap: 3px; }
+.kanban-card-title > svg { margin-top: 5px; color: #8797ae; }
+.kanban-card-title a { min-width: 0; flex: 1; padding: 3px 0; color: var(--ink); font-size: 12.5px; font-weight: 720; overflow-wrap: anywhere; }
+.kanban-card-title a:hover { color: var(--primary); text-decoration: underline; }
+.kanban-card-title .icon-button { width: 26px; height: 26px; }
+.kanban-client, .kanban-seller { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11.5px; overflow-wrap: anywhere; }
+.kanban-money { color: var(--ink); font-size: 14px; font-variant-numeric: tabular-nums; }
+.kanban-seller { padding-top: 7px; border-top: 1px solid var(--line); }
+.kanban-seller .avatar { width: 25px; height: 25px; border-radius: 6px; font-size: 9px; }
+.kanban-loading { display: grid; gap: 8px; }
+.kanban-loading .skeleton { height: 115px; background-color: #fff; }
+
+@media (max-width: 1250px) {
+  .kanban-board { grid-template-columns: repeat(7, minmax(193px, 1fr)); min-width: 1417px; }
+}

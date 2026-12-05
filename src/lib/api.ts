@@ -67,7 +67,8 @@ api.interceptors.response.use(undefined, async (error: unknown) => {
   if (response?.status === 403 && body?.codigo === 'CSRF_INVALIDO' && request && !request.renovouCsrf) {
     clearCsrf()
     const { cabecalho, token } = await prepareCsrf()
-    return api.request({ ...request, renovouCsrf: true, headers: { ...request.headers, [cabecalho]: token } })
+    const retry: ConfigMutation = { ...request, renovouCsrf: true, headers: { ...request.headers, [cabecalho]: token } }
+    return api.request(retry)
   }
   throw error
 })

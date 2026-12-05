@@ -1,6 +1,6 @@
-import { AlertCircle, ChevronRight, Inbox, LoaderCircle, Search, X } from 'lucide-react'
+import { AlertCircle, Inbox, LoaderCircle, Search, X } from 'lucide-react'
 import { motion } from 'motion/react'
-import type { ButtonHTMLAttributes, FormEvent, ReactNode } from 'react'
+import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { errorMessage, fieldError } from '../lib/api'
 import { initials, stages } from '../lib/format'
 import type { Status } from '../types/crm'
@@ -69,28 +69,14 @@ export function TableSkeleton() {
 
 export function Field({ label, name, error, hint, children }: { label: string; name?: string; error?: unknown; hint?: string; children: ReactNode }) {
   const message = name ? fieldError(error, name) : undefined
-  return <label className={`field ${message ? 'field-invalid' : ''}`}><span>{label}</span>{children}{message ? <small role="alert">{message}</small> : hint && <small>{hint}</small>}</label>
+  return <div className={`field ${message ? 'field-invalid' : ''}`}><label htmlFor={name}>{label}</label>{children}{message ? <small role="alert">{message}</small> : hint && <small>{hint}</small>}</div>
 }
 
 export function FormError({ error }: { error: unknown }) {
   return error ? <div className="form-error" role="alert"><AlertCircle size={17} /><span>{errorMessage(error)}</span></div> : null
 }
 
-export function submitForm<T>(callback: (data: FormData) => T) {
-  return (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    return callback(new FormData(event.currentTarget))
-  }
-}
-
-export function textValue(data: FormData, key: string) {
-  return String(data.get(key) ?? '')
-}
-
 export function TableFooter({ count, singular, plural }: { count: number; singular: string; plural: string }) {
   return <div className="table-footer">{count} {count === 1 ? singular : plural}</div>
 }
 
-export function SectionLinkIcon() {
-  return <ChevronRight size={16} aria-hidden="true" />
-}

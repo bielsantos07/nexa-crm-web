@@ -9,6 +9,7 @@ export function useOperation<TData, TVariables>(
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn,
+    gcTime: 0,
     onSuccess: async (data) => {
       await Promise.all((settings.invalidate ?? []).map((queryKey) => queryClient.invalidateQueries({ queryKey })))
       toast.success(settings.message)

@@ -67,6 +67,8 @@ export function ClienteDetails({ id, onClose, onEdit }: { id: number; onClose: (
               if (file) sendPhoto.mutate(file)
             }} />
             {client.foto && <Button variant="quiet" className="text-danger" disabled={busy} onClick={() => { remove.reset(); setRemoval({ kind: 'foto' }) }}><Trash2 size={16} />Remover foto</Button>}
+            <FormError error={sendPhoto.error} />
+            {sendPhoto.isSuccess && client.foto && <p role="status">Foto atualizada.</p>}
             {client.foto && photo.isError && <ErrorState error={photo.error} retry={() => void photo.refetch()} />}
           </section>
           <section className="detail-section">
@@ -78,6 +80,8 @@ export function ClienteDetails({ id, onClose, onEdit }: { id: number; onClose: (
               event.currentTarget.value = ''
               if (file) sendFile.mutate(file)
             }} />
+            <FormError error={sendFile.error ?? download.error} />
+            {sendFile.isSuccess && <p role="status">Documento anexado.</p>}
             {files.data ? (files.data.length ? <ul className="files-list">{files.data.map((file) => <li key={file.id}>
               <span className="file-icon"><FileText size={18} /></span><div className="file-label"><strong>{file.nome}</strong><small>{bytes(file.tamanho)} · {date(file.criadoEm)}</small></div>
               <IconButton label={`Baixar ${file.nome}`} disabled={download.isPending} onClick={() => download.mutate(file)}><Download size={17} /></IconButton>
