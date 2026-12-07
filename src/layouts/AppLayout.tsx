@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, Columns3, LayoutDashboard, LogOut, Menu, ShieldCheck, UsersRound } from 'lucide-react'
+import { BriefcaseBusiness, CalendarClock, Columns3, LayoutDashboard, LogOut, Menu, ShieldCheck, UsersRound } from 'lucide-react'
 import { Suspense, useState } from 'react'
 import toast from 'react-hot-toast'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
@@ -14,6 +14,7 @@ const links = [
   { to: '/clientes', label: 'Clientes', icon: UsersRound },
   { to: '/oportunidades', label: 'Oportunidades', icon: BriefcaseBusiness },
   { to: '/funil', label: 'Funil de vendas', icon: Columns3 },
+  { to: '/retornos', label: 'Meus retornos', icon: CalendarClock },
 ]
 
 function Navigation({ admin, onNavigate }: { admin: boolean; onNavigate?: () => void }) {

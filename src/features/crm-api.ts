@@ -1,11 +1,16 @@
 import { queryOptions } from '@tanstack/react-query'
 import { api, read, write } from '../lib/api'
-import type { Anexo, Cliente, ClienteEntrada, Dashboard, Funil, Oportunidade, OportunidadeEntrada, Status, Usuario, UsuarioEntrada } from '../types/crm'
+import type { Anexo, Cliente, ClienteEntrada, Dashboard, Funil, Oportunidade, OportunidadeEntrada, Retorno, RetornoEntrada, Status, Usuario, UsuarioEntrada } from '../types/crm'
 
 export const queries = {
   dashboard: () => queryOptions({
     queryKey: ['dashboard'],
     queryFn: ({ signal }) => read<Dashboard>('/dashboard', { signal }),
+  }),
+  retornos: (usuarioId?: number) => queryOptions({
+    queryKey: ['retornos', usuarioId],
+    queryFn: ({ signal }) => read<Retorno[]>('/retornos', { signal }),
+    enabled: usuarioId !== undefined,
   }),
   clientes: (busca = '') => queryOptions({
     queryKey: ['clientes', 'lista', busca],
@@ -45,6 +50,11 @@ function upload(file: File) {
 }
 
 export const crm = {
+  salvarRetorno: ({ id, entrada }: { id?: string; entrada: RetornoEntrada }) =>
+    id ? write<Retorno>('put', `/retornos/${id}`, entrada) : write<Retorno>('post', '/retornos', entrada),
+  concluirRetorno: (id: string) => write<Retorno>('patch', `/retornos/${id}/concluir`),
+  importarRetorno: (dados: { id: string; usuarioId: number; entrada: RetornoEntrada; concluidoEm?: string }) =>
+    write<Retorno>('post', '/retornos/importacao', dados),
   salvarCliente: ({ id, entrada }: { id?: number; entrada: ClienteEntrada }) =>
     id ? write<Cliente>('put', `/clientes/${id}`, entrada) : write<Cliente>('post', '/clientes', entrada),
   excluirCliente: (id: number) => write('delete', `/clientes/${id}`),

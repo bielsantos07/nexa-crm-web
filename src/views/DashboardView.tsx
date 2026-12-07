@@ -4,7 +4,9 @@ import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { Empty, ErrorState, PageTitle, Skeleton, StatusBadge, TableSkeleton, View } from '../components/ui'
 import { queries } from '../features/crm-api'
+import { hoje, oportunidadeAberta } from '../features/retornos'
 import { date, money, number, stages } from '../lib/format'
+import { useSession } from '../providers/session-context'
 import type { Dashboard, Oportunidade } from '../types/crm'
 
 function MetricCards({ data }: { data: Dashboard }) {
@@ -63,6 +65,11 @@ function RecentTable({ items }: { items: Oportunidade[] }) {
 export function DashboardView() {
   const dashboard = useQuery(queries.dashboard())
   const opportunities = useQuery(queries.oportunidades())
+  const { user } = useSession()
+  const agenda = useQuery(queries.retornos(user?.id))
+  const abertas = new Set(opportunities.data?.filter(oportunidadeAberta).map(({ id }) => id))
+  const referencia = hoje()
+  const vencendo = agenda.data?.filter((item) => !item.concluidoEm && item.data <= referencia && abertas.has(item.oportunidadeId)).length ?? 0
   return <View>
     <PageTitle title="Visão geral" description="Acompanhe os clientes, o funil e os resultados comerciais.">
       <Link to="/funil" className="button button-secondary">Acessar funil <ArrowRight size={16} /></Link>
@@ -74,6 +81,14 @@ export function DashboardView() {
       <div className="metrics-grid">{Array.from({ length: 4 }, (_, index) => <Skeleton className="metric-placeholder" key={index} />)}</div>
       <div className="analytics-grid"><Skeleton className="analytics-placeholder" /><Skeleton className="analytics-placeholder" /></div>
     </div> : <section className="surface"><ErrorState error={dashboard.error} retry={() => void dashboard.refetch()} /></section>}
+    <section className="surface table-card">
+      <div className="table-heading">
+        <div><h2>Meus retornos</h2><p>{vencendo
+          ? `${number(vencendo)} ${vencendo === 1 ? 'retorno pendente' : 'retornos pendentes'} para hoje ou em atraso`
+          : 'Acompanhe os próximos contatos das suas oportunidades.'}</p></div>
+        <Link to="/retornos" className="section-link">Ver agenda <ArrowRight size={15} /></Link>
+      </div>
+    </section>
     <section className="surface table-card">
       <div className="table-heading"><div><h2>Oportunidades recentes</h2><p>Últimas oportunidades cadastradas</p></div><Link to="/oportunidades" className="section-link">Ver todas <ArrowRight size={15} /></Link></div>
       {opportunities.data ? <RecentTable items={opportunities.data} /> : opportunities.isPending ? <TableSkeleton /> : <ErrorState error={opportunities.error} retry={() => void opportunities.refetch()} />}

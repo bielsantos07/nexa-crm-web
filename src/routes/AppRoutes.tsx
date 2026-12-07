@@ -9,6 +9,7 @@ import { LoginView } from '../views/LoginView'
 const DashboardView = lazy(() => import('../views/DashboardView').then(({ DashboardView }) => ({ default: DashboardView })))
 const ClientesView = lazy(() => import('../views/ClientesView').then(({ ClientesView }) => ({ default: ClientesView })))
 const OportunidadesView = lazy(() => import('../views/OportunidadesView').then(({ OportunidadesView }) => ({ default: OportunidadesView })))
+const RetornosView = lazy(() => import('../views/RetornosView').then(({ RetornosView }) => ({ default: RetornosView })))
 const FunilView = lazy(() => import('../views/FunilView').then(({ FunilView }) => ({ default: FunilView })))
 const UsuariosView = lazy(() => import('../views/UsuariosView').then(({ UsuariosView }) => ({ default: UsuariosView })))
 
@@ -36,6 +37,7 @@ export function AppRoutes() {
         <Route index element={<DashboardView />} />
         <Route path="clientes" element={<ClientesView />} />
         <Route path="oportunidades" element={<OportunidadesView />} />
+        <Route path="retornos" element={<RetornosView />} />
         <Route path="funil" element={<FunilView />} />
         <Route element={<AdminRoute />}><Route path="usuarios" element={<UsuariosView />} /></Route>
       </Route>

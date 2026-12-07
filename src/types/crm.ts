@@ -66,6 +66,17 @@ export interface Oportunidade {
 
 export type Funil = Record<Status, Oportunidade[]>
 
+export interface RetornoEntrada {
+  oportunidadeId: number
+  data: string
+  acao: string
+}
+
+export interface Retorno extends RetornoEntrada {
+  id: string
+  concluidoEm: string | null
+}
+
 export interface Dashboard {
   totalClientes: number
   totalOportunidades: number
